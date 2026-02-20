@@ -1,65 +1,216 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import TwinkleHomepage from "./homepage/page";
+
+export default function TwinkleStarHomepage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <TwinkleHomepage/>
   );
 }
+
+/* ================= NAVBAR ================= */
+
+// function Navbar() {
+//   const [menuOpen, setMenuOpen] = useState(false);
+
+//   return (
+//     <nav className="fixed w-full bg-white/95 backdrop-blur-md shadow z-50">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+//         <h1 className="text-lg sm:text-2xl font-bold text-indigo-900 leading-tight">
+//           TWINKLE STAR SCHOOL
+//         </h1>
+
+//         <div className="hidden md:flex gap-8 font-medium">
+//           <a href="#about">About</a>
+//           <a href="#gallery">Gallery</a>
+//           <a href="#achievements">Achievements</a>
+//           <a href="#admission">Admission</a>
+//           <a href="#contact">Contact</a>
+//         </div>
+
+//         <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)}>
+//           {menuOpen ? <X /> : <Menu />}
+//         </button>
+//       </div>
+
+//       {menuOpen && (
+//         <div className="md:hidden bg-white px-6 pb-6 space-y-4 text-sm font-medium">
+//           <a href="#about" onClick={() => setMenuOpen(false)} className="block">About</a>
+//           <a href="#gallery" onClick={() => setMenuOpen(false)} className="block">Gallery</a>
+//           <a href="#achievements" onClick={() => setMenuOpen(false)} className="block">Achievements</a>
+//           <a href="#admission" onClick={() => setMenuOpen(false)} className="block">Admission</a>
+//           <a href="#contact" onClick={() => setMenuOpen(false)} className="block">Contact</a>
+//         </div>
+//       )}
+//     </nav>
+//   );
+// }
+
+
+
+// /* ================= ABOUT ================= */
+
+// function About() {
+//   return (
+//     <section id="about" className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-indigo-900 mb-6">About Us</h3>
+//       <p className="text-base sm:text-lg leading-relaxed">
+//         Twinkle Star School is located at Kasoa Nyanyano Kakraba Road, adjacent Bernab Station.
+//         We provide quality education from Creche to Junior High School with both day and boarding facilities.
+//         Students are divided into competitive houses to promote leadership and excellence.
+//       </p>
+//     </section>
+//   );
+// }
+
+// /* ================= SCOREBOARD ================= */
+
+// function Scoreboard() {
+//   const houses = [
+//     { name: "Hibiscus", color: "bg-red-500", score: 85 },
+//     { name: "Lillies", color: "bg-yellow-400", score: 72 },
+//     { name: "Daizy", color: "bg-green-500", score: 91 },
+//   ];
+
+//   return (
+//     <section className="py-16 sm:py-24 bg-gray-50 px-4 sm:px-6">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-center text-indigo-900 mb-8 sm:mb-12">House Scoreboard</h3>
+//       <div className="max-w-4xl mx-auto space-y-6">
+//         {houses.map((house, i) => (
+//           <div key={i}>
+//             <div className="flex justify-between mb-2 font-semibold text-sm sm:text-base">
+//               <span>{house.name}</span>
+//               <span>{house.score}%</span>
+//             </div>
+//             <motion.div
+//               initial={{ width: 0 }}
+//               whileInView={{ width: `${house.score}%` }}
+//               transition={{ duration: 1.5 }}
+//               className={`h-3 sm:h-4 rounded-full ${house.color}`}
+//             />
+//           </div>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+// /* ================= GALLERY ================= */
+
+// function Gallery() {
+//   return (
+//     <section id="gallery" className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-indigo-900 mb-8 sm:mb-12 text-center">Gallery</h3>
+//       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+//         {[1,2,3,4,5,6].map((img) => (
+//           <img
+//             key={img}
+//             src={`https://source.unsplash.com/600x400/?school,classroom,${img}`}
+//             className="rounded-xl sm:rounded-2xl shadow-lg hover:scale-105 transition w-full h-60 object-cover"
+//           />
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+// /* ================= ACHIEVEMENTS ================= */
+
+// function Achievements() {
+//   return (
+//     <section id="achievements" className="py-16 sm:py-24 bg-indigo-900 text-white px-4 sm:px-6">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-center mb-8 sm:mb-12">Achievements</h3>
+//       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-6xl mx-auto text-center">
+//         <AchievementCard title="95%" subtitle="BECE Pass Rate" />
+//         <AchievementCard title="10+" subtitle="Academic Awards" />
+//         <AchievementCard title="500+" subtitle="Graduated Students" />
+//       </div>
+//     </section>
+//   );
+// }
+
+// function AchievementCard({ title, subtitle }: { title: string; subtitle: string }) {
+//   return (
+//     <div className="p-6 sm:p-8 bg-white/10 rounded-xl sm:rounded-2xl">
+//       <h4 className="text-2xl sm:text-3xl font-bold">{title}</h4>
+//       <p className="text-sm sm:text-base">{subtitle}</p>
+//     </div>
+//   );
+// }
+
+// /* ================= STAFF ================= */
+
+// function Staff() {
+//   return (
+//     <section className="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-indigo-900 mb-8 sm:mb-12 text-center">Our Staff</h3>
+//       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+//         {["Head Teacher","Primary Coordinator","JHS Coordinator"].map((role, i) => (
+//           <div key={i} className="text-center bg-gray-50 p-6 sm:p-8 rounded-xl sm:rounded-2xl shadow">
+//             <img
+//               src="https://randomuser.me/api/portraits/men/32.jpg"
+//               className="w-24 h-24 sm:w-32 sm:h-32 mx-auto rounded-full mb-4 object-cover"
+//             />
+//             <h4 className="font-bold text-base sm:text-lg">{role}</h4>
+//           </div>
+//         ))}
+//       </div>
+//     </section>
+//   );
+// }
+
+// /* ================= ADMISSION FORM ================= */
+
+// function AdmissionForm() {
+//   return (
+//     <section id="admission" className="py-16 sm:py-24 bg-gray-100 px-4 sm:px-6">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-center text-indigo-900 mb-8 sm:mb-12">Online Admission Form</h3>
+//       <form className="max-w-3xl mx-auto bg-white p-6 sm:p-10 rounded-xl sm:rounded-2xl shadow-xl space-y-4 sm:space-y-6">
+//         <input className="w-full border p-3 sm:p-4 rounded-lg sm:rounded-xl text-sm sm:text-base" placeholder="Student Full Name" />
+//         <input className="w-full border p-3 sm:p-4 rounded-lg sm:rounded-xl text-sm sm:text-base" placeholder="Parent/Guardian Name" />
+//         <input className="w-full border p-3 sm:p-4 rounded-lg sm:rounded-xl text-sm sm:text-base" placeholder="Phone Number" />
+//         <select className="w-full border p-3 sm:p-4 rounded-lg sm:rounded-xl text-sm sm:text-base">
+//           <option>Select Class</option>
+//           <option>Creche</option>
+//           <option>Primary</option>
+//           <option>JHS</option>
+//         </select>
+//         <button className="w-full bg-indigo-900 text-white py-3 sm:py-4 rounded-lg sm:rounded-xl font-semibold hover:bg-indigo-800 transition">
+//           Submit Application
+//         </button>
+//       </form>
+//     </section>
+//   );
+// }
+
+// /* ================= MAP ================= */
+
+// function LocationMap() {
+//   return (
+//     <section className="py-16 sm:py-24 px-4 sm:px-6" id="contact">
+//       <h3 className="text-2xl sm:text-4xl font-bold text-indigo-900 text-center mb-8 sm:mb-12">Find Us</h3>
+//       <div className="max-w-6xl mx-auto rounded-xl sm:rounded-2xl overflow-hidden shadow-lg">
+//         <iframe
+//           src="https://www.google.com/maps?q=Kasoa+Nyanyano+Kakraba+Road&output=embed"
+//           className="w-full h-72 sm:h-96"
+//           loading="lazy"
+//         />
+//       </div>
+//     </section>
+//   );
+// }
+
+// /* ================= FOOTER ================= */
+
+// function Footer() {
+//   return (
+//     <footer className="bg-indigo-900 text-white py-8 sm:py-12 text-center px-4 space-y-3 text-sm sm:text-base">
+//       <p className="font-semibold">Kasoa Nyanyano Kakraba Road, Adjacent Bernab Station</p>
+//       <p>0543891971 • 0244714719</p>
+//       <p>araamansah@gmail.com • BOX MP1555 Accra</p>
+//     </footer>
+//   );
+// }
