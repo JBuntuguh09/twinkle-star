@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -6,35 +7,78 @@ import { Menu, X } from "lucide-react";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
+  const navLinks = [
+    { href: "/#about", label: "About" },
+    { href: "/#gallery", label: "Gallery" },
+    { href: "/#mission-vision", label: "Mission & Vision" },
+    { href: "/#admission", label: "Admission" },
+    { href: "/#contact", label: "Contact" },
+  ];
+
   return (
-    <nav className="fixed w-full bg-white/90 backdrop-blur shadow z-50">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="/" className="font-bold text-indigo-900">
+    <nav className="fixed z-50 w-full bg-white/90 shadow backdrop-blur">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+        <Link href="/" className="text-lg font-bold text-indigo-900">
           TWINKLE STAR SCHOOL
         </Link>
 
-       <div className="hidden md:flex gap-8 font-medium ">
-           <a href="#about" className="p-2 hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">About</a>
-           <a href="#gallery" className="p-2 hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">Gallery</a>
-           <a href="#mission-vision" className="p-2 hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">Mission & Vision</a>
-           <a href="#admission" className="p-2 hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">Admission</a>
-           <a href="#contact" className="p-2 hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">Contact</a>
-         </div>
+        {/* Desktop menu */}
+        <div className="hidden items-center gap-6 font-medium md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="cursor-pointer rounded-lg p-2 transition hover:scale-105 hover:bg-gray-100 hover:shadow-lg"
+            >
+              {link.label}
+            </a>
+          ))}
 
-        <button className="md:hidden" onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
+          <Link
+            href="/login"
+            className="rounded-lg bg-indigo-900 px-4 py-2 text-white transition hover:bg-indigo-800 hover:shadow-lg"
+          >
+            Login
+          </Link>
+        </div>
+
+        {/* Mobile menu button */}
+        <button
+          className="rounded-lg p-2 transition hover:bg-gray-100 md:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
-      {open && (
-         <div className="md:hidden bg-white px-6 pb-6 space-y-4 text-sm font-medium hover:bg-gray-100 hover:rounded-lg transition hover:shadow-lg hover:scale-105 hover:cursor-pointer">
-           <a href="/#about" onClick={() => setOpen(false)} className="block">About</a>
-           <a href="/#gallery" onClick={() => setOpen(false)} className="block">Gallery</a>
-           <a href="/#mission-vision" onClick={() => setOpen(false)} className="block">Mission & Vision</a>
-           <a href="/#admission" onClick={() => setOpen(false)} className="block">Admission</a>
-           <a href="/#contact" onClick={() => setOpen(false)} className="block">Contact</a>
-         </div>
-         )}
+      {/* Mobile menu */}
+      <div
+        className={`overflow-hidden transition-all duration-300 md:hidden ${
+          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="space-y-2 border-t bg-white px-4 py-4 text-sm font-medium shadow-sm">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-3 transition hover:bg-gray-100"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <Link
+            href="/login"
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-lg bg-indigo-900 px-4 py-3 text-center text-white transition hover:bg-indigo-800"
+          >
+            Login
+          </Link>
+        </div>
+      </div>
     </nav>
   );
 }

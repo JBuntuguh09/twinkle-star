@@ -62,3 +62,35 @@ function Button({
 }
 
 export { Button, buttonVariants }
+
+
+interface MyButtonProps {
+  children: React.ReactNode;
+  icon?: React.ReactNode;
+  onClick?: () => void;
+  loading?: boolean;
+  variant?: "primary" | "outline";
+}
+
+export default function MyButton({
+  children,
+  icon,
+  onClick,
+  loading,
+  variant = "primary",
+}: MyButtonProps) {
+  return (
+    <button
+      disabled={loading}
+      onClick={onClick}
+      className={`flex items-center gap-2 rounded-xl px-4 py-2 transition ${
+        variant === "primary"
+          ? "bg-indigo-600 text-white hover:bg-indigo-700"
+          : "border border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 hover:text-black"
+      } ${loading ? "opacity-50" : ""}`}
+    >
+      {icon}
+      {children}
+    </button>
+  );
+}

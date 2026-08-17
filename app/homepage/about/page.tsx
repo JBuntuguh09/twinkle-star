@@ -8,8 +8,8 @@ export default function AboutPage() {
     <section id="about" className="relative overflow-hidden bg-slate-50 py-20 sm:py-28 px-6">
 
       {/* Decorative Background Blobs */}
-      <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-yellow-400 rounded-full translate-x-1/3 -translate-y-1/3 blur-3xl opacity-30"></div>
-      <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-purple-600 rounded-full -translate-x-1/3 translate-y-1/3 blur-3xl opacity-30"></div>
+      <div className="absolute top-0 right-0 w-87.5 h-87.5 bg-yellow-400 rounded-full translate-x-1/3 -translate-y-1/3 blur-3xl opacity-30"></div>
+      <div className="absolute bottom-0 left-0 w-87.5 h-87.5 bg-purple-600 rounded-full -translate-x-1/3 translate-y-1/3 blur-3xl opacity-30"></div>
 
       <ScrollAnimation>
         <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
